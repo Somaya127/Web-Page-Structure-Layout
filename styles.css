@@ -1,0 +1,283 @@
+/*
+=====================================================
+  1. إعادة الضبط الأساسي (Reset and Base)
+=====================================================
+*/
+:root {
+    --primary-color: #1a425a; /* أزرق داكن (للنصوص الأساسية وشريط التنقل) */
+    --secondary-color: #38bdf8; /* أزرق فاتح (للتأكيد والأزرار) */
+    --background-light: #f5f5f5; /* لون خلفية فاتح/عاجي */
+    --text-dark: #333;
+    --font-family-arabic: 'Cairo', <a href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-arabic);
+    color: var(--text-dark);
+    background-color: #fff; /* خلفية بيضاء نقية */
+    line-height: 1.6;
+    direction: rtl; /* لضمان الاتجاه من اليمين لليسار */
+    text-align: right;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+h2, h3, h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: var(--secondary-color);
+}
+
+/*
+=====================================================
+  2. شريط التنقل (Header & Navigation)
+=====================================================
+*/
+header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky; /* لجعل شريط التنقل ثابتًا في الأعلى */
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 24px;
+    margin: 0;
+    color: #fff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-right: 25px;
+}
+
+nav ul li a {
+    color: #fff;
+    font-weight: 400;
+    transition: color 0.3s ease;
+    padding: 10px 0;
+}
+
+nav ul li a:hover {
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+
+/*
+=====================================================
+  3. القسم الترحيبي (Hero Section)
+=====================================================
+*/
+.hero-section {
+    background-color: var(--background-light);
+    color: var(--primary-color);
+    padding: 100px 0;
+    text-align: center;
+    /* يمكن إضافة صورة خلفية ذات صلة هنا عبر CSS */
+    /* background-image: url('mosque-pattern.jpg'); */
+}
+
+.hero-section h2 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero-section p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--primary-color);
+}
+
+/*
+=====================================================
+  4. الأقسام العامة (Sections)
+=====================================================
+*/
+section {
+    padding: 80px 0;
+}
+
+.about-section, .programs-section, .contact-section {
+    background-color: #fff;
+}
+
+.programs-section {
+    background-color: var(--background-light);
+}
+
+/*
+=====================================================
+  5. تنسيق البرامج (Program Cards)
+=====================================================
+*/
+.programs-section .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.program-card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    border-top: 4px solid var(--secondary-color);
+}
+
+.program-card:hover {
+    transform: translateY(-5px);
+}
+
+.program-card h4 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+/*
+=====================================================
+  6. الأخبار والفعاليات (News)
+=====================================================
+*/
+.news-item {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.news-item h4 {
+    margin-bottom: 5px;
+}
+
+.news-item span {
+    display: block;
+    font-size: 14px;
+    color: #777;
+    margin-top: 10px;
+}
+
+
+/*
+=====================================================
+  7. نموذج الاتصال (Contact Form)
+=====================================================
+*/
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: var(--font-family-arabic);
+    font-size: 16px;
+    direction: rtl;
+    text-align: right;
+}
+
+form button[type="submit"] {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+form button[type="submit"]:hover {
+    background-color: var(--secondary-color);
+}
+
+.contact-info p {
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+/*
+=====================================================
+  8. التذييل (Footer)
+=====================================================
+*/
+footer {
+    background-color: var(--primary-color);
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+/*
+=====================================================
+  9. الاستجابة للأجهزة الصغيرة (Media Queries)
+=====================================================
+*/
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-direction: column;
+        margin-top: 10px;
+    }
+
+    nav ul li {
+        margin: 5px 0;
+    }
+    
+    .hero-section h2 {
+        font-size: 36px;
+    }
+
+    section {
+        padding: 50px 0;
+    }
+}
